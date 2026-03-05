@@ -15,7 +15,7 @@ export class ApiService {
     })
 
     if(!member){
-      throw new NotFoundException("There is no member with this id")
+      throw new NotFoundException("Nincs ilyen id-s tag")
     }
 
     const payments = await this.db.payments.findMany({
@@ -26,7 +26,7 @@ export class ApiService {
     if(payments[0]){
       payments.forEach(payment => {
         if(payment.paid_at.getMonth() == month){
-          throw new ConflictException("Already payed this month")
+          throw new ConflictException("Ebben a hónapban fizetett már")
         }
       });
     }

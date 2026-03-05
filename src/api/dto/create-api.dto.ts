@@ -7,6 +7,7 @@ export class CreateApiDto {
   @IsString()
   name: string;
 
+  @IsOptional()
   @IsEnum(members_gender)
   gender: members_gender;
 
@@ -15,7 +16,7 @@ export class CreateApiDto {
   @IsDate()
   birth_date: Date;
 
-  @IsOptional()
+  @IsNotEmpty()
   @IsBoolean()
   banned: boolean;
 
